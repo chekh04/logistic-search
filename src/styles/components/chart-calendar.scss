@@ -1,0 +1,80 @@
+::ng-deep {
+
+  .chart-calendar {
+
+    .mat-calendar-header {
+      .mdc-button__label {
+        font-size: 14px;
+        line-height: 140%;
+        color: var(--color-primary);
+        text-decoration: underline solid var(--color-primary) 1px;
+
+        span {
+          text-transform: lowercase;
+          display: block;
+
+          &::first-letter {
+            text-transform: uppercase;
+          }
+        }
+
+        svg {
+          display: none;
+        }
+      }
+    }
+
+    .mat-calendar-content {
+
+      .mat-calendar-table-header {
+        .mat-calendar-table-header-divider {
+          display: none;
+        }
+
+        span {
+          font-size: 14px;
+          line-height: 140%;
+          color: #000000;
+        }
+      }
+
+      .mat-calendar-body-label {
+        opacity: 0;
+
+        &[colspan="7"] {
+          display: none;
+        }
+      }
+
+      .mat-calendar-body {
+        tr td span {
+          font-size: 12px;
+          line-height: 140%;
+        }
+
+        .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content:not(.mat-calendar-body-comparison-identical) {
+          background-color: var(--color-primary);
+          color: var(--text-on-primary);
+        }
+
+        .mat-calendar-body-comparison-start, .mat-calendar-body-comparison-end, .mat-calendar-body-in-range {
+          background: #E5F2FD;
+
+          &:before, &:after {
+            background: none;
+          }
+        }
+
+        .mat-calendar-body-cell-content.mat-focus-indicator {
+          border: none;
+
+          &:hover {
+            background-color: var(--color-primary);
+            color: white;
+          }
+        }
+
+      }
+    }
+  }
+}

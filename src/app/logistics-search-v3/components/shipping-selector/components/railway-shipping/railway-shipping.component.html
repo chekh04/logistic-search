@@ -1,0 +1,22 @@
+@if (form) {
+<form class="shipping-road-form" [formGroup]="form">
+  <div class="container-type-title">{{ 'FREIGHT_CALCULATOR.CONTAINER_TYPE' | translate: 'Container type' }}</div>
+
+  @for (container of RAILWAY_CONTAINERS; track container.value) {
+    <button
+      type="button"
+      class="custom-option"
+      [class.slim-style]="slimStyle"
+      [class.selected]="isSelected(container)"
+      (click)="onSelect(container)">
+      <div class="option d-flex items-center gap-[8px]">
+        <b2b-svg-icon src="assets/images/logistic-v2/icons/trailer.svg"></b2b-svg-icon>
+        {{ (container.translate || '') | translate : (container.name || '')  }}
+      </div>
+      @if (isSelected(container)) {
+        <b2b-svg-icon class="selected-check" src="assets/images/home/icons/check.svg"></b2b-svg-icon>
+      }
+    </button>
+  }
+</form>
+}

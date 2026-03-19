@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.loader-labels {
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.loader-label__label {
+  color: var(--gray-900, #101828);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 140%;
+}

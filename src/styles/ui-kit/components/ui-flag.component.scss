@@ -1,0 +1,30 @@
+.flag-wrap {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.125rem;
+  border-radius: var(--radius-xxs);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flag-wrap.round {
+  border-radius: 50%;
+  width: 1.25rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+}
+
+.flag-wrap.round-xs {
+  border-radius: 50%;
+  width: 1rem;
+  min-width: 1rem;
+  height: 1rem;
+}
+
+.flag-wrap img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}

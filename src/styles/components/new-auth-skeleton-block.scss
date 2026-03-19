@@ -1,0 +1,37 @@
+ .new-auth-skeleton {
+   min-height: 100dvh;
+   display: grid;
+   place-items: center;
+   padding: 24px;
+ }
+
+ .new-auth-skeleton__block {
+   width: min(420px, 92vw);
+   padding: 24px;
+   border: 1px solid rgba(0, 0, 0, 0.1);
+   border-radius: 12px;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+   background: #fff;
+   display: grid;
+   gap: 12px;
+   text-align: center;
+ }
+
+ .new-auth-skeleton__title {
+   margin: 0;
+   font-size: 18px;
+   font-weight: 600;
+ }
+
+ .new-auth-skeleton__link {
+   display: inline-block;
+   padding: 10px 14px;
+   border-radius: 8px;
+   background: #0a66c2;
+   color: #fff;
+   text-decoration: none;
+ }
+
+ .new-auth-skeleton__link:hover {
+   background: #084f95;
+ }

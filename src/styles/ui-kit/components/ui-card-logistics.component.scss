@@ -1,0 +1,17 @@
+.ui-card-logistics {
+  padding: var(--spacing-4xl);
+  border-radius: 1.25rem;
+  border: 1px solid var(--gray-200, #E4E7EC);
+  background: var(--Base-white, #FFF);
+  box-shadow: 0 20px 22px -4px var(--Actions-Shadow-lg, rgba(16, 24, 40, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.ui-card-logistics__title {
+  color: var(--gray-900, #101828);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 140%;
+}

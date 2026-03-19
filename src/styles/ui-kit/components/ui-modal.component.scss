@@ -1,0 +1,177 @@
+// =============================
+// UI Modal — reusable modal styles
+// =============================
+//
+// Usage (HTML):
+//
+//   <div class="ui-modal">
+//     <button class="ui-modal__close-btn"> ... </button>
+//     <div class="ui-modal__icon-wrapper ui-modal__icon-wrapper--primary"> icon </div>
+//     <h2 class="ui-modal__title">Title</h2>
+//     <div class="ui-modal__body"> ... </div>
+//     <div class="ui-modal__actions"> buttons </div>
+//   </div>
+//
+// panelClass on MatDialog: 'ui-modal-panel'
+
+// --- Panel overrides (::ng-deep not needed when in global styles) ---
+
+.mat-mdc-dialog-panel.ui-modal-panel {
+  .mat-mdc-dialog-surface {
+    padding: 0;
+  }
+
+  @media (max-width: 768px) {
+    .mat-mdc-dialog-surface,
+    .mdc-dialog__surface {
+      border-radius: var(--radius-3xl) !important;
+    }
+  }
+}
+
+.mat-mdc-dialog-panel.delete-account-modal-panel {
+  .mat-mdc-dialog-surface {
+    padding: 0;
+  }
+}
+
+// --- Modal container ---
+
+.ui-modal {
+  padding: var(--spacing-3xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  @media (max-width: 768px) {
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    padding-bottom: calc(var(--spacing-2xl) + env(safe-area-inset-bottom));
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+// --- Close button ---
+
+.ui-modal__close-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--gray-600, #475467);
+  transition: color 0.2s ease;
+  margin-left: auto;
+
+  &:hover {
+    color: var(--gray-900, #101828);
+  }
+
+  b2b-svg-icon,
+  svg-icon {
+    display: flex;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+// --- Icon wrapper ---
+
+.ui-modal__icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-xl, 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+
+  b2b-svg-icon svg-icon svg,
+  svg-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.ui-modal__icon-wrapper--primary {
+  background: var(--brand-primary-50, #EBF4FF);
+
+  b2b-svg-icon,
+  svg-icon svg {
+    color: var(--brand-primary-500, #1570EF);
+  }
+}
+
+.ui-modal__icon-wrapper--error {
+  background: var(--actions-error-50, #FEF3F2);
+
+  b2b-svg-icon,
+  svg-icon svg {
+    color: var(--actions-error-500, #F04438);
+  }
+}
+
+.ui-modal__icon-wrapper--success {
+  background: var(--actions-success-50, #ECFDF3);
+
+  b2b-svg-icon,
+  svg-icon svg {
+    color: var(--actions-success-500, #12B76A);
+  }
+}
+
+.ui-modal__icon-wrapper--warning {
+  background: var(--actions-warning-50, #FFFAEB);
+
+  b2b-svg-icon,
+  svg-icon svg {
+    color: var(--actions-warning-500, #F79009);
+  }
+}
+
+// --- Title ---
+
+.ui-modal__title {
+  color: var(--gray-900, #101828);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 140%;
+  text-align: center;
+  margin: 0;
+}
+
+.ui-modal__subtitle {
+  color: var(--gray-900, #101828);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+// --- Body (optional content between title and actions) ---
+
+.ui-modal__body {
+  width: 100%;
+  margin-top: var(--spacing-3xl);
+}
+
+// --- Actions ---
+
+.ui-modal__actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    flex-direction: column-reverse;
+    gap: var(--spacing-lg);
+  }
+}

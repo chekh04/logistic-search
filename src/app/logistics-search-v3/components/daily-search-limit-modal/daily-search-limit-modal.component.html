@@ -1,0 +1,34 @@
+<div class="daily-search-limit-modal-wrap">
+  <button class="daily-search-limit-modal-close-btn" type="button" (click)="close()">
+    <b2b-svg-icon class="daily-search-limit-modal-close-icon" [src]="'assets/icons/close.svg'"></b2b-svg-icon>
+  </button>
+
+  <b2b-svg-icon
+    class="success-icon"
+    src="assets/icons/logistic-v2/lock-keyhole-circle.svg">
+  </b2b-svg-icon>
+
+  <h2 class="daily-search-limit-modal-title">{{'DAILY_SEARCH_LIMIT_MODAL.TITLE' | translate: 'Continue for Free'}}</h2>
+
+  <p class="daily-search-limit-modal-message" [innerHTML]="'DAILY_SEARCH_LIMIT_MODAL.TEXT' | translate: 'You\'ve reached the limit, register or sign-in  to get unlimited access. No payment required.'"></p>
+
+  <button
+    type="button"
+    (click)="navigateToRegister()"
+    class="ui-btn ui-btn-primary ui-btn-xl daily-search-limit-modal-button">
+    {{ 'AUTH.REGISTER' | translate: 'Register' }}
+
+    <b2b-svg-icon class="sign-in-link__icon" src="/assets/icons/arrow-diagonal-right-top.svg"></b2b-svg-icon>
+  </button>
+
+  <div class="daily-search-limit-modal-sign-in">
+    {{'AUTH.ALREADY_HAVE' | translate: 'Already have an account?' }}
+      <button
+        type="button"
+        class="sign-in-link"
+        (click)="navigateToSignIn()">
+          {{'AUTH.SIGN_IN' | translate: 'Sign In' }}
+      </button>
+  </div>
+</div>
+

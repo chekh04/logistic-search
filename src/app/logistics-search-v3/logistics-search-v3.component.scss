@@ -1,0 +1,200 @@
+:host {
+  width: 100%;
+  display: flex;
+}
+
+.logistics-search {
+  position: relative;
+  width: 100%;
+}
+
+.search-button {
+  width: 3.5rem;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-md, 0.5rem);
+  gap: var(--spacing-md, 0.5rem);
+  border-radius: var(--radius-2xl, 1rem);
+  background: var(--Base-white, #FFF);
+  color: var(--gray-900, #101828);
+  box-shadow: 0 12px 28.918px 0 rgba(0, 93, 75, 0.20);
+}
+
+::ng-deep .mat-mdc-menu-panel.container-type-dropdown:not(.container-type-dropdown-freight-index) {
+  min-width: 27rem !important;
+}
+
+.input-wrap {
+  width: 100%;
+  gap: var(--spacing-sm);
+}
+
+.port-wrap {
+  width: 100%;
+  max-width: 260px;
+}
+
+.swap-btn {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: var(--Gray-25, #FCFCFD);
+  box-shadow: 0.948px 0.948px 14.214px 0 rgba(0, 97, 78, 0.20);
+  color: var(--Gray-400, #98A2B3);
+  transition: 0.2s all;
+  border: 1px solid transparent;
+
+  &:hover {
+    border: 1px solid var(--color-teal-600, #0E9384);
+    background: var(--gray-25, #FCFCFD);
+    box-shadow: none;
+
+    ::ng-deep .swap-btn__icon {
+      color: var(--color-teal-800, #125D56);
+    }
+  }
+
+  &:active {
+    background: var(--color-Teal-25, #F6FEFC);
+
+    ::ng-deep .swap-btn__icon {
+      color: var(--color-teal-800, #125D56);
+    }
+  }
+}
+
+
+@media (max-width: 576px) {
+  .search-wrap {
+    flex-direction: column;
+  }
+
+  .port-wrap {
+    max-width: 100%;
+  }
+
+  .swap-btn {
+    right: 40px;
+    position: absolute;
+    top: 45px;
+    z-index: 2;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+}
+
+
+//  === DATEPICKER ===
+
+::ng-deep .mat-datepicker-content {
+  border-radius: var(--radius-xl) !important;
+}
+
+.datepicker-wrap {
+  ::ng-deep {
+
+    .mat-datepicker-content {
+      border-radius: var(--radius-xl) !important;
+    }
+
+    b2b-datepicker {
+      width: 100%;
+
+      .mat-datepicker-input.ng-touched:not(.has-value):not(.active-border) {
+        border-color: #EC2028;
+        box-shadow: 0 0 0 2px #EC202840;
+      }
+    }
+
+    input.datepicker {
+      height: 3.5rem;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      border: 1px solid var(--gray-200);
+      padding-left: 55px;
+      box-shadow: none;
+      font-weight: 500;
+      font-size: 16px;
+
+      @media (max-width: 768px) {
+        height: 56px;
+        padding-left: 40px;
+      }
+
+      &::placeholder {
+        font-size: 16px;
+        color: var(--gray-200);
+        font-weight: 400;
+      }
+
+      &.has-value {
+        color: var(--color-primary);
+        font-weight: 500;
+        padding-left: 50px !important;
+        max-width: unset !important;
+      }
+
+      &.active-border {
+        border-color: var(--color-primary);
+      }
+    }
+
+    .b2b-ngx-icon {
+      left: 1rem;
+      transform: translateY(0);
+
+      @media (max-width: 768px) {
+        left: 0.75rem;
+      }
+    }
+  }
+}
+
+//  === CONTAINER TYPE SELECT ===
+
+.container-wrap {
+  ::ng-deep {
+    .custom-mat-select.mat-mdc-form-field {
+      @media (max-width: 768px) {
+        height: 56px;
+        max-height: 56px;
+      }
+
+      .mat-mdc-form-field-infix {
+        @media (max-width: 768px) {}
+      }
+    }
+  }
+}
+
+:host.slim-style {
+  ::ng-deep {
+    .custom-mat-select.mat-mdc-form-field {
+
+      .mat-mdc-select-trigger {
+        img {
+          display: none;
+        }
+      }
+
+      .mat-mdc-form-field-infix {
+        padding: 19px 0;
+        width: 100%;
+
+        @media (max-width: 768px) {
+          padding: 15px 0;
+        }
+      }
+    }
+  }
+}

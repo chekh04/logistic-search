@@ -1,0 +1,46 @@
+<div class="info-section">
+  <div class="info-section-head">
+    <span>{{ 'HEADER.RECENT_SEARCHES' | translate: 'Recent searches' }}</span>
+    @if ((recentList()?.length || 0) > 0) {
+      <b2b-svg-icon name="search-trash-icon" src="/assets/icons/search-trash-icon.svg" (click)="onClear()"></b2b-svg-icon>
+    }
+  </div>
+  <div class="info-section-content">
+    @if ((recentList()?.length || 0) === 0) {
+      <div class="empty">{{ 'LABELS.NO_RECENT' | translate: 'No recent searches' }}</div>
+    } @else {
+      @for (item of recentListWithIcons(); track $index) {
+        <div class="info-item" (click)="select(item)">
+          <b2b-svg-icon svgClass="search-icon" src="/assets/icons/recent-search-timer-gray.svg"></b2b-svg-icon>
+          <div class="route ms-2">
+            <div class="from-section">
+              <div class="flag">
+                <b2b-svg-icon
+                  class="flag-fallback"
+                  [svgClass]="item.fromIcon?.cls"
+                  [src]="item.fromIcon?.src">
+                </b2b-svg-icon>
+              </div>
+              <div class="from-info">
+                <span class="from">{{ item.placeFrom?.name }}, {{ getCode(item.placeFrom?.countryName) }}</span>
+              </div>
+            </div>
+            <b2b-svg-icon class="arrow" src="/assets/images/home/icons/arrow-narrow-right.svg"></b2b-svg-icon>
+            <div class="to-section">
+              <div class="flag">
+                <b2b-svg-icon
+                  class="flag-fallback"
+                  [svgClass]="item.toIcon?.cls"
+                  [src]="item.toIcon?.src">
+                </b2b-svg-icon>
+              </div>
+              <div class="to-info">
+                <span class="to">{{ item.placeTo?.name }}, {{ getCode(item.placeTo?.countryName) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

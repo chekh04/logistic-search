@@ -1,0 +1,57 @@
+@import '../mixins/ui-dropdown.mixin.scss';
+
+.ui-dropdown {
+  @include ui-dropdown;
+}
+
+.ui-dropdown-toggler {
+  display: inline-flex;
+  padding: var(--spacing-md) var(--spacing-xl);
+  height: 2.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  align-items: center;
+  border-radius: var(--radius-lg);
+  transition: 0.3s;
+  width: 100%;
+  gap: var(--spacing-md);
+  cursor: pointer;
+
+  &:active,
+  &:focus {
+    outline: none;
+  }
+}
+
+.ui-dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+  transition: all 0.2s ease;
+  text-align: left;
+  white-space: nowrap;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  gap: var(--spacing-md);
+
+  &:hover {
+    background: var(--color-subnav-link-hover-bg);
+  }
+}
+
+.ui-dropdown-menu-item__text {
+  color: var(--gray-900, #101828);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  text-wrap: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

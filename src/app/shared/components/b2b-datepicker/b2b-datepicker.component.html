@@ -1,0 +1,27 @@
+<div class="input-wrapper">
+  <input
+    matInput
+    [matDatepicker]="picker"
+    [placeholder]="placeholder"
+    [value]="value"
+    [min]="today"
+    [max]="maxDate ?? null"
+    [disabled]="disabled"
+    (click)="picker?.open()"
+    (dateChange)="onDateChange($event.value)"
+    readonly
+    [class]="inputClassName"
+    [class.active-border]="picker?.opened">
+  <mat-datepicker
+    #picker
+    [startAt]="value"
+    [touchUi]="false"
+    (closed)="onClosed()">
+    @if (forceOpenBelow) {
+      <mat-datepicker-actions>
+        <button mat-button matDatepickerCancel>Cancel</button>
+        <button mat-raised-button matDatepickerApply>Apply</button>
+      </mat-datepicker-actions>
+    }
+  </mat-datepicker>
+</div>

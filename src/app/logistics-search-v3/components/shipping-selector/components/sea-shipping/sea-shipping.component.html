@@ -1,0 +1,18 @@
+<div class="container-type-title">{{ 'FREIGHT_CALCULATOR.CONTAINER_TYPE' | translate: 'Container type' }}</div>
+
+@for (container of containers; track container) {
+  <button
+    type="button"
+    class="custom-option"
+    [class.slim-style]="slimStyle"
+    [class.selected]="isSelected(container)"
+    (click)="onSelect(container)">
+    <div class="option d-flex items-center gap-[8px]">
+      <b2b-svg-icon src="assets/icons/logistic-v2/container.svg"></b2b-svg-icon>
+      {{ container.translate | translate : container.name  }}
+    </div>
+    @if (isSelected(container)) {
+      <b2b-svg-icon class="selected-check" src="assets/images/home/icons/check.svg"></b2b-svg-icon>
+    }
+  </button>
+}

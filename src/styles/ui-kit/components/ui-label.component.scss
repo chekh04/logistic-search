@@ -1,0 +1,63 @@
+.ui-label {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gray-50);
+  border-radius: var(--radius-5xl);
+  background: var(--gray-50);
+  gap: var(--spacing-xs);
+}
+
+
+// SIZES
+.ui-label--sm {
+  padding: var(--spacing-xxs) var(--spacing-md);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 154%;
+}
+
+.ui-label--md {
+  padding: var(--spacing-xxs, 0.125rem) 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 150%;
+}
+
+.ui-label--lg {
+  padding: var(--spacing-xs) var(--spacing-lg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 150%;
+}
+
+
+// COLORS
+.ui-label--warning {
+  border: 1px solid var(--actions-warning-200);
+  background: var(--actions-warning-50);
+  color: var(--actions-warning-700);
+}
+
+.ui-label--success {
+  border: 1px solid var(--actions-success-200);
+  background: var(--actions-success-50);
+  color: var(--actions-success-700);
+}
+
+.ui-label--gray {
+  border: 1px solid var(--gray-200);
+  background: var(--gray-50);
+  color: var(--gray-700);
+}
+
+.ui-label--error {
+  border: 1px solid var(--actions-error-200);
+  background: var(--actions-error-50);
+  color: var(--actions-error-700);
+}
+
+.ui-label--primary {
+  border: 1px solid var(--brand-primary-200, #A4C7FE);
+  background: var(--brand-primary-50, #EBF4FF);
+  color: var(--brand-primary-500);
+}

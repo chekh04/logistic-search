@@ -1,0 +1,31 @@
+.ui-toggler {
+  display: flex;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  width: fit-content;
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+
+.ui-toggler-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 0.25rem;
+  border: none;
+  background: transparent;
+
+  &:hover {
+    background-color: #f9fafb;
+  }
+
+  &.active {
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+    position: relative;
+    z-index: 1;
+  }
+}

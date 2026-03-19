@@ -1,0 +1,44 @@
+.direction-wrapper.heading-wrap {
+	margin-top: 16px;
+	width: 100%;
+	min-height: auto;
+	display: flex;
+	flex-direction: column;
+	@include breakpoint('2') {
+		margin-top: 32px;
+	}
+
+	b2b-logistic-breadcrumbs {
+		margin-bottom: 18px;
+		@include breakpoint('2') {
+			margin-bottom: 32px;
+		}
+	}
+
+	b2b-logistic-seo-text {
+		margin: auto;
+	}
+}
+
+.direction-wrapper {
+	max-width: 1170px;
+	margin: auto;
+	min-height: calc(100vh - 78px);
+
+	@include breakpoint('3') {
+		max-width: 100%;
+		padding: 0 18px;
+	}
+}
+
+.order-terms-and-conditions {
+	a {
+		color: var(--color-teal-800) !important;
+		text-decoration: none;
+    font-weight: 600;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}

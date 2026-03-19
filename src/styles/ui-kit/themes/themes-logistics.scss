@@ -1,0 +1,96 @@
+[data-theme='logistics'] {
+  --color-primary: var(--color-teal-800);
+  --color-primary-hover: var(--color-teal-900);
+  --color-primary-hover-thin: var(--color-teal-500);
+  --color-primary-white-focus-border: var(--color-teal-900);
+
+  --color-secondary: var(--color-teal-600);
+  --color-secondary-hover: var(--color-teal-25);
+  --color-secondary-focus-border: var(--color-teal-600);
+  --color-secondary-gray-focus-shadow: var(--color-teal-50);
+
+  --color-tertiary-gray-hover: var(--gray-100);
+  --color-tertiary-color-hover: var(--color-teal-25);
+
+  --color-text-disabled: var(--gray-400);
+  --color-primary-disabled-bg: var(--gray-100);
+  --color-primary-disabled-border: var(--gray-200);
+
+  --color-primary-white-disabled-border: var(--gray-400);
+
+  --color-rounded-tag-border: var(--color-teal-400);
+  --color-primary-reversed: var(--color-teal-800);
+
+  --color-event-cta-card-small-tag: var(--color-teal-600);
+
+  // NAVIGATION LINK
+  --color-nav-link-border: var(--color-teal-25);
+  --color-subnav-link-hover-bg: var(--color-teal-25);
+
+  --color-home-toggler-bg: var(--color-teal-1000);
+  --color-home-toggler-text: var(--color-teal-800);
+
+  --color-subhero-bg: var(--color-teal-1100);
+
+  --color-home-hero-bg: var(--color-teal-600);
+  --color-home-hero-toggler-border: #7ec8bc;
+
+  --color-category-icon-bg: var(--color-teal-100);
+
+  // LANGUAGE SWITCHER
+  --color-language-switcher-border: var(--color-teal-700);
+  --color-language-switcher-bg: var(--color-teal-1100);
+
+  // BLOG
+  --color-bg-blog-placeholder: linear-gradient(
+    180deg,
+    #eefdfb 0%,
+    #e8f7f4 100%
+  );
+  --color-event-cta-tag-with-content: var(--color-teal-100);
+
+  //SEARCH
+  --presets-title-text: var(--text-on-primary);
+  --color-search-item-bg: var(--color-teal-25);
+  --color-search-tag: var(--color-teal-700);
+
+  // LABEL
+  --color-label-border: var(--color-teal-500);
+  --color-label-bg: var(--color-teal-25);
+
+  // HEADER MESSAGES
+  --color-header-messages-dropdown-message-hover: var(--color-teal-25);
+  --color-header-messages-dropdown-message-text-border: var(--color-teal-600);
+  --color-header-file-preview-bg: var(--color-teal-50);
+
+  // INPUT
+  --input-border-hover-color: var(--color-teal-600);
+  --presets-title-text: var(--text-on-primary);
+
+  // SECTOR SELECT DIALOG
+  --color-sector-select-breadcrumb-bg-highlight: var(--color-teal-25);
+  // FOOTER
+  --color-section-title: var(--color-teal-300);
+  --color-footer-bottom-bd: var(--color-teal-600);
+  --color-footer-nav-background: var(--color-teal-900);
+  --color-footer-nav-border-hover: var(--color-teal-700);
+  --color-footer-social-nav: var(--color-teal-800);
+
+  //HEADER ROLE SWITCHER
+  --color-header-switcher-label-border: var(--actions-success-200);
+  --color-header-switcher-label-bg: var(--actions-success-50);
+
+  // MOBILE NAVIGATION BAR
+  --navigation-button-selected-color: var(--color-teal-700);
+
+  // UI CHECKBOX
+  --ui-checkbox-border-hover: var(--color-teal-700);
+  --ui-checkbox-bg-active: var(--color-teal-700);
+
+  // UI RANGE (MatSlider)
+  --ui-range-active: var(--color-teal-700);
+  --ui-range-inactive: var(--gray-200);
+  --ui-range-ticks-active: var(--color-teal-700);
+  --ui-range-ticks-inactive: var(--gray-300);
+  --ui-range-handle: var(--color-teal-700);
+}

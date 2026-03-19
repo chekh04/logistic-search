@@ -1,0 +1,36 @@
+<div class="ui-input-selector">
+	<button
+		type="button"
+		class="ui-input-dropdown"
+		[matMenuTriggerFor]="measurementMenu"
+		[disabled]="!options.length">
+		{{ selectedOption?.viewValue }}
+		<b2b-svg-icon
+			class="ui-input-dropdown__icon"
+			src="assets/icons/chevron-down.svg"
+		></b2b-svg-icon>
+	</button>
+
+	<mat-menu
+		#measurementMenu="matMenu"
+		class="ui-input-selector-menu ui-dropdown"
+		xPosition="before"
+		[overlapTrigger]="false">
+		@for (option of options; track option.value) {
+			<button
+				mat-menu-item
+				type="button"
+				class="ui-dropdown-menu-item"
+				(click)="onSelect(option.value)">
+				<span class="ui-dropdown-menu-item__text">{{ option.viewValue }}</span>
+				@if (option.value === selectedOption?.value) {
+					<b2b-svg-icon
+						class="ui-dropdown-menu-item__check"
+						src="assets/images/home/icons/check.svg"
+					></b2b-svg-icon>
+				}
+			</button>
+		}
+	</mat-menu>
+</div>
+

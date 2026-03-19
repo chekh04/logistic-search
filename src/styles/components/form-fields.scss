@@ -1,0 +1,25 @@
+.field-wrap {
+	width: 100%;
+	display: flex;
+}
+
+.input-wrap {
+	width: 100%;
+	gap: 8px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.input-label {
+	font-size: 10px;
+	line-height: 12.2px;
+	color: #979797;
+	text-transform: uppercase;
+	font-weight: 500;
+}
+
+.input-container {
+	width: 100%;
+	display: flex;
+}

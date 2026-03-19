@@ -1,0 +1,98 @@
+<ng-container [formGroup]="portFormGroup">
+  <div class="port-input-field">
+
+    <b2b-svg-icon
+      class="port-input-field__icon"
+      [svgClass]="iconData()?.cls"
+      [src]="iconData().src">
+    </b2b-svg-icon>
+
+    <input
+      type="text"
+      formControlName="name"
+      matAutocompletePosition="below"
+      class="ui-input ui-input--lg port-input"
+      [placeholder]="placeholder"
+      [matAutocomplete]="auto"
+      [class.autocomplete-open]="isAutocompleteOpen"
+      [class.id-error]="idError"
+      (focusin)="focusIn.emit()"
+      (focusout)="focusOut.emit()"
+    />
+
+    @if (selectedCountryCode) {
+      <img class="port-input-flag" [src]="'assets/round-flags/' + selectedCountryCode + '.svg'" loading="lazy" />
+    }
+  </div>
+</ng-container>
+
+<mat-autocomplete
+  #auto="matAutocomplete"
+  class="logistics-autocomplete"
+  (closed)="toggleAutocompleteOpen()"
+  (opened)="toggleAutocompleteOpen()">
+
+	@if (shouldShowAutocomplete) {
+		@for (countryGroup of directions | filterByLocationType: filterByType | groupByCountry; track countryGroup.country) {
+      <mat-option class="direction-option country-header" disabled>
+        <div class="direction-wrap">
+          <div class="flag">
+            @if (countryGroup.country) {
+              <img [src]="'assets/round-flags/' + countryGroup.country + '.svg'" loading="lazy" />
+            }
+          </div>
+          <div class="info">
+            <div class="title text-overflow">{{ countryGroup.countryName }}</div>
+            <div class="subtitle text-overflow">
+              {{ 'LABELS.COUNTRY' | translate }}
+            </div>
+          </div>
+        </div>
+      </mat-option>
+
+      @for (direction of countryGroup.locations; track direction.id) {
+        @for (locationType of direction.locationTypes; track locationType) {
+          <mat-option
+            class="direction-option city"
+            [value]="direction"
+            (onSelectionChange)="onSelectDestination(direction, locationType, $event)">
+
+            <div class="direction-wrap">
+              <div class="flag">
+                @if (locationType){
+                  <b2b-svg-icon
+                    class="flag-fallback"
+                    [svgClass]="ICON_MAP[locationType].cls"
+                    [src]="ICON_MAP[locationType].src">
+                  </b2b-svg-icon>
+                }
+              </div>
+              <div class="info">
+                <div class="title text-overflow">{{ direction.name }}</div>
+                <div class="subtitle text-overflow">
+                  @if (locationType){
+                    {{ LOCATION_TRANSLATION_MAP[locationType] | translate }} {{ direction.countryName }}
+                  }
+                </div>
+              </div>
+            </div>
+
+          </mat-option>
+        }
+      }
+		}
+
+    @if (directions && isLoading) {
+			<mat-option class="loading-wrap" disabled>
+				<b2b-page-loader class="loader"></b2b-page-loader>
+			</mat-option>
+		}
+		@if (directions && (directions | filterByLocationType: filterByType | groupByCountry).length === 0 && !isLoading && nameControl.value && !idControl.value) {
+			<mat-option disabled>
+				{{'LABELS.NO_RESULTS' | translate: 'No results found.'}}
+			</mat-option>
+		}
+
+	}
+</mat-autocomplete>
+

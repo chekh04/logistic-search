@@ -1,0 +1,29 @@
+.loader-bar {
+  position: relative;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(-60deg, #e5e7eb 0, #e5e7eb 3px, #ffffff 1px, #ffffff 4px);
+}
+
+.loader-bar-filler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #0E9384 0%, #5FE9D0 49.52%, #5FE9D0 100%), var(--Color-Teal-600, #0E9384);
+  width: 100%;
+  border-radius: 1rem;
+  animation: fillProgress linear forwards;
+}
+
+@keyframes fillProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}

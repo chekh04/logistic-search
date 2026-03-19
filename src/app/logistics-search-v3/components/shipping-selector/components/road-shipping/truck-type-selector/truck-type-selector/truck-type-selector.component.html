@@ -1,0 +1,41 @@
+<div class="ui-input-dropdown-label">{{ 'FREIGHT_REQUEST.ROAD.TRUCK_TYPE' | translate : 'Truck type' }}</div>
+
+<div class="truck-type-select">
+  <button
+    type="button"
+    class="ui-input-dropdown truck-type-select-trigger"
+    #trigger
+    [matMenuTriggerFor]="truckTypeMenu"
+    [disabled]="!options.length">
+    {{ selectedOption?.viewValue | translate }}
+    <b2b-svg-icon
+      class="ui-input-dropdown__icon"
+      src="assets/icons/chevron-down.svg"
+    ></b2b-svg-icon>
+  </button>
+
+  <mat-menu
+    #truckTypeMenu="matMenu"
+    class="truck-type-select-menu ui-dropdown"
+    xPosition="before"
+    yPosition="below"
+    [overlapTrigger]="false">
+    <div class="dropdown-content-wrapper" [style.min-width.px]="fullWidthMenu ? (trigger.offsetWidth - 2) : null">
+      @for (option of options; track option.value) {
+        <button
+          mat-menu-item
+          type="button"
+          class="ui-dropdown-menu-item"
+          (click)="onSelect(option)">
+          <span class="ui-dropdown-menu-item__text">{{ option.viewValue | translate }}</span>
+          @if (option.value === selectedOption?.value) {
+            <b2b-svg-icon
+              class="ui-dropdown-menu-item__check"
+              src="assets/images/home/icons/check.svg"
+            ></b2b-svg-icon>
+          }
+        </button>
+      }
+    </div>
+  </mat-menu>
+</div>

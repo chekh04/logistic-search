@@ -1,0 +1,43 @@
+<div class="ui-input-dropdown-label">{{ 'FREIGHT_REQUEST.RAIL.TRANSPORTATION' | translate: 'Transportation by' }}</div>
+
+<div class="transportation-type-select">
+	<button
+		type="button"
+		class="ui-input-dropdown transportation-type-select-trigger"
+        #trigger
+		[matMenuTriggerFor]="transportationTypeMenu"
+		[disabled]="!options.length">
+    @if (selectedOption) {
+      {{ (selectedOption?.label | translate) || ('FREIGHT_REQUEST.SELECT_TRANSPORTATION_METHOD' | translate: 'Select transportation method') }}
+    }
+		<b2b-svg-icon
+			class="ui-input-dropdown__icon"
+			src="assets/icons/chevron-down.svg"
+		></b2b-svg-icon>
+	</button>
+
+	<mat-menu
+		#transportationTypeMenu="matMenu"
+		class="transportation-type-select-menu ui-dropdown"
+		xPosition="before"
+		yPosition="below"
+		[overlapTrigger]="false">
+		<div class="dropdown-content-wrapper" [style.min-width.px]="fullWidthMenu ? (trigger.offsetWidth - 2) : null">
+		@for (option of options; track option.value) {
+			<button
+				mat-menu-item
+				type="button"
+				class="ui-dropdown-menu-item"
+				(click)="onSelect(option)">
+				<span class="ui-dropdown-menu-item__text">{{ option.label | translate }}</span>
+				@if (option.value === selectedOption?.value) {
+					<b2b-svg-icon
+						class="ui-dropdown-menu-item__check"
+						src="assets/images/home/icons/check.svg"
+					></b2b-svg-icon>
+				}
+			</button>
+		}
+		</div>
+	</mat-menu>
+</div>

@@ -1,0 +1,100 @@
+<button
+  type="button"
+  #trigger
+  #menuTrigger="matMenuTrigger"
+  class="container-type-select-trigger"
+  b2bForceMenuOpenBelow
+  [class.active]="menuTrigger.menuOpen"
+  [matMenuTriggerFor]="containerTypeMenu"
+  (menuOpened)="onMenuOpened()">
+  <div class="d-flex items-center gap-[12px]">
+    <b2b-svg-icon
+      class="container-dropdown-icon"
+      [src]="SHIPPING_TYPE_ICON_MAP[shippingSelectorValue.shippingType]">
+    </b2b-svg-icon>
+
+    @if (shippingSelectorValue?.translate) {
+      {{ shippingSelectorValue.translate | translate : shippingSelectorValue.name }}
+    }
+    @else {
+      {{ shippingSelectorValue.value }}
+    }
+  </div>
+</button>
+
+<mat-menu
+  #containerTypeMenu="matMenu"
+  xPosition="before"
+  yPosition="below"
+  [hasBackdrop]="false"
+  [overlapTrigger]="false"
+  [class]="'ui-dropdown container-type-dropdown' + (panelClass ? ' ' + panelClass : '')">
+  <ng-template matMenuContent>
+
+    <div
+      b2bClickOutside
+      [ignoreOverlayClicks]="true"
+      (clickOutside)="closeMenu()"
+      (click)="$event.stopPropagation()"
+      (keydown.Tab)="$event.stopPropagation()">
+
+      @if (!isSingleMode) {
+        <div class="desktop-only">
+          <div class="container-type-title">{{ 'FREIGHT_CALCULATOR.SHIPPING_TYPE' | translate: 'Shipping type' }}</div>
+          <ui-toggler
+            class="container-type-toggler"
+            [attr.data-theme]="'logistics'"
+            [options]="SHIPPING_TYPES_LIST"
+            [activeValue]="shippingControl?.value ?? selectedShippingType"
+            (optionSelected)="selectShippingType($event)">
+          </ui-toggler>
+        </div>
+        
+        <div class="mobile-only">
+          <div class="container-type-title">{{ 'FREIGHT_CALCULATOR.SHIPPING_TYPE' | translate: 'Shipping type' }}</div>
+          <b2b-shipping-type-selector
+          [shippingTypes]="SHIPPING_TYPES_LIST"
+          [selectedType]="shippingControl?.value ?? selectedShippingType"
+          (typeSelected)="selectShippingType($event)">
+        </b2b-shipping-type-selector>
+      </div>
+    }
+      
+      @switch (selectedShippingType) {
+        @case (ShippingTypeEnum.SEA) {
+          <b2b-sea-shipping
+            [containers]="containers"
+            [slimStyle]="slimStyle"
+            [form]="seaForm"
+            (selectContainer)="onSelectContainer($event)">
+          </b2b-sea-shipping>
+        }
+        @case (ShippingTypeEnum.AIR) {
+          <b2b-air-shipping
+            [form]="airForm"
+            [slimStyle]="slimStyle"
+            (applyAirShipping)="onSelectContainer($event)"
+            (cancel)="closeMenu()"
+            >
+          </b2b-air-shipping>
+        }
+        @case (ShippingTypeEnum.ROAD) {
+          <b2b-road-shipping
+            [form]="roadForm"
+            [slimStyle]="slimStyle"
+            (applyRoadShipping)="onSelectContainer($event)"
+            (cancel)="closeMenu()">
+          </b2b-road-shipping>
+        }
+        @case (ShippingTypeEnum.RAILWAY) {
+          <b2b-railway-shipping
+            [form]="railwayForm"
+            [slimStyle]="slimStyle"
+            (applyRailwayShipping)="onSelectContainer($event)"
+            (cancel)="closeMenu()">
+          </b2b-railway-shipping>
+        }
+      }
+    </div>
+  </ng-template>
+</mat-menu>

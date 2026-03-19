@@ -1,0 +1,23 @@
+@import 'colors';
+@import 'breakpoints';
+
+.second-headline {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 36px;
+
+	@include breakpoint('3') {
+		font-size: 20px;
+	}
+}
+
+.regular-text {
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 36px;
+
+	@include breakpoint('3') {
+		font-size: 14px;
+		line-height: 20px;
+	}
+}

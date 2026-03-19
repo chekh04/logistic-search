@@ -1,0 +1,116 @@
+
+
+<form class="air-container-options" [formGroup]="dimensionsForm">
+  <div class="ui-form-field relative">
+    <label for="dimensions" class="ui-form-field__label required">{{ 'LABELS.DIMENSIONS' | translate: 'Dimensions' }}</label>
+
+    <div class="d-flex">
+      @if (isVolumeMode()) {
+        <input
+          type="number"
+          formControlName="volume"
+          class="ui-input ui-input--md form-field--ui-input-with-selector"
+          [class.error]="shouldShowError(dimensionsForm.get('volume'))"
+          placeholder="0"
+          tabindex="1">
+      } @else {
+        <div
+          class="measurement-dimensions"
+          formGroupName="dimensions"
+          [class.error]="shouldShowError(dimensionsForm.get('dimensions.height')) || shouldShowError(dimensionsForm.get('dimensions.width')) || shouldShowError(dimensionsForm.get('dimensions.length'))"
+        >
+          <input
+            type="number"
+            formControlName="height"
+            class="ui-input ui-input--md measurement-input measurement-input--start"
+            placeholder="0"
+            tabindex="1">
+          <span class="measurement-dimensions__separator">X</span>
+          <input
+            type="number"
+            formControlName="width"
+            class="ui-input ui-input--md measurement-input measurement-input--middle"
+            placeholder="0"
+            tabindex="2">
+          <span class="measurement-dimensions__separator">X</span>
+          <input
+            type="number"
+            formControlName="length"
+            class="ui-input ui-input--md measurement-input measurement-input--end"
+            placeholder="0"
+            tabindex="3">
+        </div>
+      }
+
+      <b2b-ui-input-selector
+        class="measurement-selector"
+        [class.error]="hasDimensionsError()"
+        [options]="MEASUREMENTS_LIST"
+        [value]="selectedMeasurementValue()"
+        (measurementChange)="selectMeasurement($event)"
+        tabindex="4">
+      </b2b-ui-input-selector>
+    </div>
+
+    @if (isVolumeMode() && shouldShowError(dimensionsForm.get('volume'))) {
+      <p class="ui-form-field__error-message">
+        {{ 'ERRORS.FIELD_REQUIRED' | translate : 'This field is required' }}
+      </p>
+    }
+
+    @if (!isVolumeMode() && hasDimensionsError()) {
+      <div class="ui-form-field__error-message">
+        {{ 'ERRORS.FIELD_REQUIRED' | translate : 'This field is required' }}
+      </div>
+    }
+  </div>
+
+  <div class="ui-form-field relative">
+    <label for="weight" class="ui-form-field__label required">{{ 'QUICK_LOGISTICS.WEIGHT' | translate: 'Weight' }}</label>
+
+    <div class="d-flex">
+      <input
+        type="number"
+        id="weight"
+        formControlName="weight"
+        class="ui-input ui-input--md form-field--ui-input-with-selector"
+        [class.error]="shouldShowError(dimensionsForm.get('weight'))"
+        placeholder="0"
+        tabindex="5">
+
+      <b2b-ui-input-selector
+        class="weight-selector"
+        [class.error]="hasWeightError()"
+        [options]="WEIGHTS_LIST"
+        [value]="selectedWeightValue"
+        (measurementChange)="selectWeight($event)"
+        tabindex="6">
+      </b2b-ui-input-selector>
+    </div>
+
+    @if (hasWeightError()) {
+      <p class="ui-form-field__error-message">
+        {{ 'ERRORS.FIELD_REQUIRED' | translate : 'This field is required' }}
+      </p>
+    }
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <button
+      type="button"
+      class="ui-btn ui-btn-secondary-gray ui-btn-m"
+      (click)="onCancel()"
+      tabindex="7">
+      {{ 'BUTTONS.CANCEL' | translate }}
+    </button>
+
+    <button
+      type="button"
+      class="ui-btn ui-btn-primary ui-btn-m"
+      (click)="onApply()"
+      tabindex="8">
+      {{ 'BUTTONS.APPLY' | translate }}
+    </button>
+  </div>
+
+</form>

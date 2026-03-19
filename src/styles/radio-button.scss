@@ -1,0 +1,73 @@
+$light-blue: #005DFF;
+
+.mat-mdc-radio-button {
+	--mdc-radio-selected-hover-icon-color: transparent !important;
+
+	.mdc-form-field {
+		display: flex;
+		align-items: flex-start;
+	}
+
+	.mdc-radio {
+		padding: 0 !important;
+		width: 16px;
+		height: 16px;
+
+		.mdc-radio__ripple {
+			display: none;
+		}
+
+		.mat-mdc-radio-touch-target {
+			width: 16px;
+			height: 16px;
+		}
+
+		.mdc-radio__background {
+			width: 16px;
+			height: 16px;
+
+			&::before {
+				width: 0 !important;
+				height: 0 !important;
+			}
+		}
+
+		.mdc-radio__native-control:enabled:not(:checked) + .mdc-radio__background {
+			.mdc-radio__outer-circle {
+				border-color: #D2DEFF !important;
+				background: #ffffff;
+			}
+		}
+
+		.mdc-radio__native-control:enabled:checked + .mdc-radio__background {
+			.mdc-radio__outer-circle {
+				border-color: $light-blue !important;
+				background: #ffffff;
+			}
+
+			.mdc-radio__inner-circle {
+				background-color: $light-blue;
+				border-color: $light-blue;
+				border-width: 8px;
+
+				&:hover {
+					border-color: $light-blue;
+				}
+			}
+		}
+	}
+
+	label {
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 19.04px;
+		letter-spacing: 0.06em;
+		color: #000000;
+		white-space: nowrap;
+	}
+
+	&.mat-mdc-radio-checked .mdc-form-field label {
+		color: #000000;
+	}
+}
+

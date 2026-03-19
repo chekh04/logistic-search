@@ -1,0 +1,74 @@
+<form class="logistics-search" [formGroup]="searchForm" (submit)="onSearchSubmit()">
+	<div [attr.data-theme]="THEME.Logistics" class="search-wrap">
+    <div class="input-wrap port-wrap">
+      <b2b-logistics-port-input-v2
+        [portFormGroup]="this.getGroup('placeFrom')"
+        [placeholder]="'PLACEHOLDERS.CITY_PORT_COUNTRY' | translate: 'City, Port, Country'"
+        (onPortSelected)="portFromSelected($event)"
+        (focusIn)="onFromFocus()"
+        (focusOut)="onFromFocusOut()"
+        (inputStarted)="onFromInputStarted()"
+        (inputCleared)="onFromInputCleared()">
+      </b2b-logistics-port-input-v2>
+
+      <b2b-logistic-search-popover
+        [class.hidden]="!isFromActive"
+        (selectRecent)="onRecentSelected($event)"
+        (clearRecent)="onClearRecent()">
+      </b2b-logistic-search-popover>
+    </div>
+
+    <button class="swap-btn" (click)="swapDirections()" type="button">
+      <b2b-svg-icon svgClass="swap-btn__icon" src="assets/icons/logistic-v2/swap.svg"></b2b-svg-icon>
+    </button>
+
+    <div class="input-wrap port-wrap">
+      <b2b-logistics-port-input-v2
+        [portFormGroup]="this.getGroup('placeTo')"
+        [placeholder]="'PLACEHOLDERS.CITY_PORT_COUNTRY' | translate: 'City, Port, Country'"
+        (onPortSelected)="portToSelected($event)">
+      </b2b-logistics-port-input-v2>
+    </div>
+
+    <div class="input-wrap datepicker-wrap">
+      <b2b-datepicker
+        [attr.data-theme]="THEME.Logistics"
+        [forceOpenBelow]="true"
+        [maxDate]="maxDate"
+        [version]="NgxInputVersionEnum.LOGISTIC_V2"
+        formControlName="date"
+        inputClassName="datepicker"
+        iconName="calendar-v2"
+        [iconPosition]="iconPosition"
+        class="datepicker"
+        [placeholder]="'PLACEHOLDERS.CHOOSE_A_DATE' | translate: 'Choose a date'">
+      </b2b-datepicker>
+    </div>
+
+    <div class="input-wrap container-wrap">
+      <b2b-shipping-selector
+        [slimStyle]="slimStyle"
+        [shippingControl]="getControl('shippingType')"
+        [seaForm]="seaShippingForm"
+        [airForm]="airShippingForm"
+        [roadForm]="roadShippingForm"
+        [railwayForm]="railwayShippingForm">
+      </b2b-shipping-selector>
+    </div>
+
+    <button
+      class="ui-btn ui-btn-2xl ui-btn-primary search-button"
+      type="submit"
+      data-gtm-click-id="freight-calculator:main-page:search-button">
+      <b2b-svg-icon src="/assets/icons/logistic/search.svg"></b2b-svg-icon>
+    </button>
+	</div>
+
+  @if (isLoading) {
+    <b2b-loader-bar
+      [isLoading]="isLoading"
+      [animationDuration]="animationDuration">
+    </b2b-loader-bar>
+  }
+</form>
+

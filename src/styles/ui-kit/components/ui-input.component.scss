@@ -1,0 +1,157 @@
+// FORM-FIELDS (NEED as wraper for errors)
+
+
+.ui-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  .relative{
+    position: relative;
+  }
+}
+
+.ui-form-field__label {
+  position: relative;
+  display: flex;
+  color: var(--gray-900, #101828);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 150%;
+
+  &.required::after {
+    content: '*';
+    display: block;
+    color: var(--actions-error-500);
+    padding-left: 0.2rem;
+  }
+}
+
+.ui-form-field__error-message {
+  // position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--actions-error-500, #F04438);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+// UI INPUT
+.ui-input {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-xl);
+  gap: var(--spacing-md);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-xl);
+  background-color: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+  width: 100%;
+
+  &:focus:not(:disabled),
+  &:hover:not(:disabled) {
+    border-color: var(--input-border-hover-color);
+  }
+
+  &:disabled {
+    background-color: var(--gray-100);
+    cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: var(--actions-error-500);
+  }
+
+  &::placeholder {
+    color: var(--gray-400);
+    font-weight: 300;
+  }
+}
+
+.ui-input--sm {
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+}
+
+.ui-input--md {
+  height: 3rem;
+  border-radius: var(--radius-xl);
+}
+
+.ui-input--lg {
+  height: 3.5rem;
+}
+
+
+.ui-textarea {
+  @extend .ui-input;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  resize: none;
+}
+
+.ui-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ui-input__icon {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ui-input__icon ::ng-deep svg {
+  display: block;
+}
+
+.ui-input-wrapper--sm .ui-input__icon {
+  left: var(--spacing-lg);
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+}
+
+.ui-input-wrapper--sm .ui-input__icon ::ng-deep svg {
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+}
+
+.ui-input-wrapper--sm .ui-input--with-icon {
+  padding-left: calc(var(--spacing-lg) + var(--spacing-xl) + var(--spacing-md)); // 0.75rem + 1rem + 0.5rem
+}
+
+.ui-input-wrapper--md .ui-input__icon {
+  left: var(--spacing-xl);
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
+}
+
+.ui-input-wrapper--md .ui-input__icon ::ng-deep svg {
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
+}
+
+.ui-input-wrapper--md .ui-input--with-icon {
+  padding-left: var(--spacing-6xl); // 3rem
+}
+
+.ui-input-wrapper--lg .ui-input__icon {
+  left: var(--spacing-2xl);
+  width: var(--spacing-3xl);
+  height: var(--spacing-3xl);
+}
+
+.ui-input-wrapper--lg .ui-input__icon ::ng-deep svg {
+  width: var(--spacing-3xl);
+  height: var(--spacing-3xl);
+}
+
+.ui-input-wrapper--lg .ui-input--with-icon {
+  padding-left: calc(var(--spacing-2xl) + var(--spacing-3xl) + var(--spacing-lg)); // 1.25rem + 1.5rem + 0.75rem
+}

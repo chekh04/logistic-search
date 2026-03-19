@@ -1,0 +1,47 @@
+<button
+  type="button"
+  #menuTrigger="matMenuTrigger"
+  class="shipping-type-trigger"
+  [class.active]="menuTrigger.menuOpen"
+  [matMenuTriggerFor]="shippingTypeMenu">
+  <div class="d-flex items-center gap-[8px]">
+    <b2b-svg-icon
+      class="shipping-icon"
+      [src]="getSelectedIcon()">
+    </b2b-svg-icon>
+    <span class="shipping-label">{{ getSelectedLabel() | translate }}</span>
+  </div>
+  <b2b-svg-icon
+    class="chevron-icon"
+    [class.open]="menuTrigger.menuOpen"
+    src="assets/icons/chevron-down.svg">
+  </b2b-svg-icon>
+</button>
+
+<mat-menu
+  #shippingTypeMenu="matMenu"
+  xPosition="before"
+  yPosition="below"
+  [overlapTrigger]="false"
+  class="ui-dropdown shipping-type-dropdown">
+  <ng-template matMenuContent>
+    <div (click)="$event.stopPropagation()">
+      @for (shippingType of shippingTypes; track shippingType) {
+        <button
+          type="button"
+          class="custom-option"
+          [class.selected]="isSelected(shippingType)"
+          (click)="onSelect(shippingType)">
+          <div class="option d-flex items-center gap-[8px]">
+            <b2b-svg-icon [src]="shippingType.iconPath"></b2b-svg-icon>
+            {{ shippingType.label | translate }}
+          </div>
+          @if (isSelected(shippingType)) {
+            <b2b-svg-icon class="selected-check" src="assets/images/home/icons/check.svg"></b2b-svg-icon>
+          }
+        </button>
+      }
+    </div>
+  </ng-template>
+</mat-menu>
+

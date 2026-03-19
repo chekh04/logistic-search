@@ -1,0 +1,219 @@
+.mat-mdc-form-field-type-mat-select {
+	margin-top: 6px;
+	max-height: 49px;
+	width: 100%;
+
+	&.country-dropdown {
+
+		&::-webkit-scrollbar {
+			width: 10px;
+		}
+
+		&::-webkit-scrollbar-track {
+			box-sizing: content-box;
+			background: #fff;
+			border-radius: 0 8px 8px 0;
+			padding-top: 10px;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background: #E0EAFF;
+			border-radius: 5px;
+			box-shadow: inset 0 0 0 1px #fff;
+		}
+
+		&::-webkit-scrollbar-thumb:hover {
+			background: #cccccd;
+		}
+
+		&::-webkit-scrollbar-button:single-button {
+			background-color: #0000;
+			display: block;
+			height: 2px;
+			width: 18px;
+		}
+
+		.mat-mdc-text-field-wrapper {
+			background: #FFFFFF;
+			border: 1px solid #C6D1E2;
+		}
+	}
+
+	.mdc-text-field--outlined .mat-mdc-form-field-infix,
+	.mdc-text-field--no-label .mat-mdc-form-field-infix {
+		padding-top: 12px;
+	}
+
+	.mat-mdc-select-value {
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 16px;
+		color: #6c7077;
+	}
+
+	.mat-mdc-text-field-wrapper {
+		background: #f3f6f8;
+		border-radius: 4px;
+		height: 49px;
+
+		.mat-mdc-form-field-flex {
+			.mdc-notched-outline {
+				&__leading,
+				&__notch,
+				&__trailing {
+					border: none;
+				}
+			}
+		}
+	}
+
+	.mat-mdc-select-placeholder {
+		color: #9fa4bb;
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 16px;
+	}
+
+	.mat-mdc-select-arrow {
+		color: #999;
+	}
+
+	&.mat-focused {
+		.mat-mdc-select-arrow {
+			color: #999 !important;
+		}
+	}
+}
+
+.select-panel-class {
+	.options-wrapper {
+		.mat-mdc-option {
+			min-height: 40px;
+			flex-direction: row-reverse;
+			padding-right: 0;
+
+			.mat-pseudo-checkbox-full {
+				margin-right: 13px;
+				border-radius: 4px;
+				width: 20px;
+				height: 20px;
+			}
+
+			.mat-pseudo-checkbox-checked {
+				background-color: #000000;
+			}
+		}
+
+		.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
+		.mdc-list-item__primary-text {
+			color: #000000;
+		}
+	}
+}
+
+.country-panel-class {
+	.options-wrapper {
+		.mat-mdc-option {
+			min-height: 40px;
+			padding-right: 0;
+
+			.mat-pseudo-checkbox-full {
+				margin-right: 13px;
+				border-radius: 4px;
+				width: 20px;
+				height: 20px;
+			}
+
+			.mat-pseudo-checkbox-checked {
+				background-color: #000000;
+			}
+
+			.option-label {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				gap: 2px;
+
+				svg {
+					width: 24px;
+					height: 16px;
+					display: inline;
+				}
+
+				span {
+					font-size: 14px;
+					line-height: 19px;
+				}
+			}
+		}
+
+		.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
+		.mdc-list-item__primary-text {
+			color: #000000;
+		}
+	}
+
+}
+
+.event-filter-autocomplete {
+	width: 100%;
+	--mat-form-field-container-height: 32px;
+	--mat-form-field-container-vertical-padding: 6px;
+	--mat-form-field-container-horizontal-padding: 6px;
+	--mat-form-field-container-text-line-height: 20px;
+	--mdc-outlined-text-field-input-text-color: #000000;
+	--mdc-outlined-text-field-input-text-placeholder-color: #000000;
+	--mdc-outlined-text-field-caret-color: #005dff;
+	--mdc-outlined-text-field-focus-outline-color: #005dff;
+
+	.mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+		padding-left: 8px;
+
+		.mat-mdc-form-field-flex {
+			height: 32px;
+		}
+
+		.mdc-notched-outline__leading {
+			border-radius: 8px 0 0 8px;
+			border-color: #D9D9D9;
+		}
+
+		.mdc-notched-outline__trailing {
+			border-radius: 0 8px 8px 0;
+			border-color: #D9D9D9;
+		}
+	}
+
+	.mat-mdc-form-field-infix input {
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.mat-mdc-form-field-subscript-wrapper {
+		display: none;
+	}
+}
+
+.autocomplete-overlay {
+
+	.filter-autocomplete-dropdown {
+		position: fixed !important;
+		margin-top: 11px;
+		box-shadow: none !important;
+		border: 1px solid #D9D9D9;
+		border-radius: 8px !important;
+		width: 306px;
+
+		mat-option {
+			font-size: 14px;
+			line-height: 20.72px;
+			letter-spacing: 0.01em;
+			min-height: fit-content;
+			padding: 6px 16px;
+
+			.mat-pseudo-checkbox-minimal {
+				display: none;
+			}
+		}
+	}
+}

@@ -1,0 +1,80 @@
+.event-filter-calendar {
+	background-color: #FAFAFA;
+	border-radius: 4px;
+	margin-top: 16px;
+	padding: 33px;
+
+	.mat-calendar-header {
+		padding: 0;
+
+		.mat-calendar-controls {
+			.mat-calendar-period-button {
+				svg {
+					display: none;
+				}
+
+				span {
+					font-size: 14px;
+					font-weight: 500;
+					line-height: 19.04px;
+					letter-spacing: 0.06em;
+					color: #005DFF;
+					text-decoration: underline;
+					text-transform: lowercase;
+
+					&::first-letter {
+						text-transform: uppercase;
+					}
+				}
+			}
+		}
+	}
+
+	.mat-calendar-table {
+		.mat-calendar-table-header tr th {
+			font-size: 14px;
+			font-weight: 500;
+			line-height: 19.04px;
+			letter-spacing: 0.06em;
+			color: #000000;
+		}
+
+		.mat-calendar-table-header-divider, .mat-calendar-body-label {
+			opacity: 0;
+			height: 0;
+			padding: 0 !important;
+		}
+
+		.mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+			border: none;
+			background: transparent;
+		}
+
+		.mat-calendar-body-selected {
+			background-color: #E5F2FD !important;
+			color: #000000;
+		}
+
+		.mat-calendar-body-cell {
+			font-size: 12px;
+			line-height: 16.32px;
+			letter-spacing: 0.06em;
+		}
+
+		.mat-calendar-body-in-range {
+			background-color: #E5F2FD !important;
+
+			&.mat-calendar-body-range-start {
+				border-radius: 8px 0 0 8px;
+			}
+
+			&.mat-calendar-body-range-end {
+				border-radius: 0 8px 8px 0;
+			}
+
+			&::before {
+				background: transparent;
+			}
+		}
+	}
+}

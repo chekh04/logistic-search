@@ -1,0 +1,138 @@
+::ng-deep {
+  .mat-mdc-dialog-panel.daily-search-limit-modal {
+    width: 100%;
+    max-width: 670px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    .mat-mdc-dialog-surface {
+      padding: 0;
+      box-shadow: none;
+      width: 100%;
+      max-width: 670px;
+      border-radius: 0.5rem !important;
+    }
+
+  }
+}
+
+.daily-search-limit-modal-wrap {
+  position: relative;
+}
+
+
+.daily-search-limit-modal-title {
+  color: var(--gray-900, #101828);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 140%;
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.daily-search-limit-modal-message {
+  color: var(--gray-900, #101828);
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.daily-search-limit-modal-button {
+  margin: var(--spacing-4xl) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+}
+
+.sign-in-link__icon::ng-deep {
+  transform: rotate(45deg);
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  svg path,
+  svg g path {
+    stroke: white;
+  }
+}
+
+
+.daily-search-limit-modal-wrap {
+  width: 100%;
+  max-width: 670px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-4xl);
+}
+
+.success-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-xl, 0.75rem);
+  background: var(--Color-Teal-50, #E3FFF8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.success-message {
+  color: var(--gray-500, #667085);
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.sign-in-link {
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 150%;
+}
+
+.sign-in-link__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-primary);
+}
+
+.daily-search-limit-modal-close-btn {
+  position: absolute;
+  top: var(--spacing-2xl);
+  right: var(--spacing-3xl);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.daily-search-limit-modal-close-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 576px) {
+  .success-message br {
+    display: none;
+  }
+
+  .daily-search-limit-modal-wrap {
+    padding: var(--spacing-2xl) var(--spacing-xl) var(--spacing-4xl);
+  }
+
+  .daily-search-limit-modal-button {
+    width: 100%;
+  }
+
+  .daily-search-limit-modal-close-btn {
+    display: block;
+  }
+}

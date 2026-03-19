@@ -1,0 +1,120 @@
+@import 'styles/ui-kit/mixins/ui-dropdown.mixin';
+
+:host {
+  display: block;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+
+.shipping-type-trigger {
+  min-height: 3rem;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  background-color: #fff;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--gray-300);
+  }
+
+  &.active {
+    border-color: var(--color-primary);
+  }
+}
+
+.shipping-icon {
+  // color: var(--gray-400);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.shipping-label {
+  color: var(--gray-900, #101828);
+  text-overflow: ellipsis;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%
+}
+
+.chevron-icon {
+  color: var(--gray-400);
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.2s ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+::ng-deep {
+  .cdk-overlay-pane:has(.shipping-type-dropdown) {
+    width: calc(100vw - var(--spacing-lg) * 7.5) !important;
+    min-width: calc(100vw - var(--spacing-lg) * 7.5) !important;
+    // width: calc(100vw - var(--spacing-md) * 11) !important;
+    // min-width: calc(100vw - var(--spacing-md) * 11) !important;
+  }
+
+  .mat-mdc-menu-panel.shipping-type-dropdown {
+    min-width: 100% !important;
+    width: 100% !important;
+    margin-top: 0.25rem;
+    max-height: none !important;
+    overflow: hidden !important;
+    @include ui-dropdown;
+    border-radius: 0.5rem;
+
+    .mat-mdc-menu-content {
+      padding: 0;
+      width: 100%;
+    }
+  }
+}
+
+.container-type-title {
+  color: var(--gray-900, #101828);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 150%;
+  padding: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+}
+
+.custom-option {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem var(--spacing-lg);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+  font-size: inherit;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  text-align: left;
+  white-space: nowrap;
+  border-radius: var(--radius-lg);
+  width: 100%;
+}
+
+.custom-option:hover {
+  background: var(--color-teal-25) !important;
+}
+
+.custom-option.selected {
+  background: transparent;
+}
+
+.selected-check {
+  margin-left: auto;
+  color: var(--color-teal-600, #0e9384);
+}

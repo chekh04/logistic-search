@@ -1,0 +1,108 @@
+@import 'styles/components/custom-mat-select';
+@import 'styles/ui-kit/mixins/ui-dropdown.mixin';
+
+::ng-deep {
+  .custom-mat-select-panel.mat-mdc-select-panel {
+    margin-top: 10px !important;
+    min-width: 400px;
+    min-height: 450px;
+    border-radius: var(--radius-2xl, 1rem) !important;
+    background: var(--Base-white, #FFF);
+    box-shadow: 0 32px 64px -12px var(--Actions-Shadow-3xl, rgba(16, 24, 40, 0.14));
+    box-sizing: border-box;
+  }
+
+  .custom-mat-select.mat-mdc-form-field.mat-focused {
+    border-color: var(--color-primary) !important;
+  }
+}
+
+.container-dropdown-icon {
+  color: var(--gray-400);
+}
+
+.container-type-toggler{
+  padding: 0 var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  display: block;
+}
+.container-type-toggler ::ng-deep {
+  .ui-toggler {
+    height: 3rem;
+    width: 100%;
+  }
+
+  .ui-toggler-option {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+
+.container-type-title {
+  color: var(--gray-900, #101828);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 150%;
+  padding: var(--spacing-lg);
+  // padding-top: var(--spacing-xl);
+}
+
+::ng-deep {
+  .container-type-toggler-option.mat-mdc-option {
+    pointer-events: none;
+    cursor: default;
+
+    .container-type-toggler {
+      pointer-events: all;
+    }
+  }
+
+  .container-type-title-option.mat-mdc-option {
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
+.container-type-select-trigger {
+  min-height: 3.5rem;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--gray-200);
+  background-color: #fff;
+  display: flex;
+  flex-direction: row;
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) var(--spacing-lg);
+}
+
+::ng-deep .mat-mdc-menu-panel.container-type-dropdown {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-2xl) var(--spacing-lg);
+  margin-top: 0.7rem;
+  max-height: none !important;
+  overflow: hidden !important;
+  @include ui-dropdown;
+  border-radius: 0.5rem;
+
+  .mat-mdc-menu-content{
+    padding: 0;
+  }
+}
+
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .mobile-only {
+    display: block;
+  }
+}

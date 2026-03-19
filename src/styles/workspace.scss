@@ -1,0 +1,27 @@
+.workspace-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+
+.workspace-content {
+  padding: var(--spacing-4xl) 0 var(--spacing-3xl) 0;
+  background: var(--text-on-primary);
+  border-radius: 1.25rem;
+  border: 1px solid var(--gray-300);
+  background: var(--text-on-primary);
+  min-height: 100%;
+}
+
+
+@media (max-width: 576px) {
+  .workspace-container {
+    padding: 0 var(--spacing-lg);
+  }
+
+  .workspace-content {
+    padding: var(--spacing-3xl) 0;
+    min-height: auto;
+    margin-bottom: calc(var(--mobile-navigation-bar-height) + 30px);
+  }
+}

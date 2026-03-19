@@ -1,0 +1,38 @@
+/* Global styles for b2b-logistics-search-v3 */
+@use '@angular/material' as mat;
+@include mat.core();
+
+$primary: mat.define-palette(mat.$teal-palette, 800);
+$accent: mat.define-palette(mat.$teal-palette, 600);
+$warn: mat.define-palette(mat.$red-palette);
+$theme: mat.define-light-theme((color: (primary: $primary, accent: $accent, warn: $warn)));
+@include mat.all-component-themes($theme);
+
+/* Shared styles from frontend */
+@import "styles/reset";
+@import "styles/colors";
+@import "styles/breakpoints";
+@import "styles/deep";
+@import "styles/material-override";
+@import "styles/mat-calendar";
+@import "styles/mat-select";
+@import "styles/logistic";
+@import "styles/text-styles";
+@import "styles/ui-kit/ui-kit";
+
+/* Additional CSS variables for logistics component */
+:root {
+  --Base-white: #FFF;
+  --Gray-25: #FCFCFD;
+  --Gray-400: #98A2B3;
+  --color-primary: var(--color-teal-800, #125D56);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+}

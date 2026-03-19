@@ -1,0 +1,49 @@
+.error-message {
+  font-size: 14px;
+  line-height: 140%;
+  font-weight: 400;
+  color: var(--actions-error-500);
+}
+
+.inputs-row {
+  width: 100%;
+  gap: var(--spacing-xl);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: var(--spacing-md);
+  flex-direction: column;
+
+  .input-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+  }
+}
+
+.input-label {
+  position: relative;
+  font-size: 0.875rem;
+  line-height: 150%;
+  gap: var(--spacing-md);
+  display: flex;
+  align-items: center;
+
+  .tooltip-icon {
+    width: 20px;
+    color: #9199ac;
+  }
+}
+
+.input-label.required {
+  span::after {
+    content: '*';
+    color: var(--actions-error-500);
+    padding-left: 0.2rem;
+  }
+}

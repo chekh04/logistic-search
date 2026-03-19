@@ -1,0 +1,13 @@
+<div
+  class="search-bar-info popover"
+  [class.active]="isPopoverActive()"
+  [hidden]="!(recentSearches()?.length)">
+
+  <b2b-logistic-recent-search
+    (recentSelected)="onRecentSelected($event)"
+    (clearRecent)="onClearRecent()">
+  </b2b-logistic-recent-search>
+
+</div>
+
+

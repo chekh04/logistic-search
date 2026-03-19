@@ -1,0 +1,61 @@
+::ng-deep {
+
+	.custom-mat-select.mat-mdc-form-field {
+		margin: 0;
+		border: 1px solid #C6D1E2;
+		border-radius: 4px;
+
+		&.mat-focused {
+			border-color: #005DFF;
+
+			.mat-mdc-form-field-focus-overlay {
+				opacity: 0;
+			}
+		}
+
+
+		.mat-mdc-text-field-wrapper {
+			background: transparent !important;
+		}
+
+		.mat-mdc-form-field-subscript-wrapper {
+			display: none;
+		}
+
+		.mdc-line-ripple {
+			display: none;
+		}
+
+		.mat-mdc-select-value {
+			color: #000000;
+		}
+	}
+
+	.custom-mat-select-panel.mat-mdc-select-panel {
+		margin-top: 5px;
+		border: 1px solid #C6D1E2;
+		border-radius: 4px 4px 4px 4px !important;
+		padding: 0;
+		box-shadow: none;
+
+		.mat-mdc-option {
+			padding: 0 10px;
+			font-size: 14px;
+			font-weight: 500;
+			line-height: 18px;
+
+			&.mdc-list-item--selected {
+				background-color: var(--brand-primary-25);
+
+				span {
+					color: #000000;
+				}
+
+				mat-pseudo-checkbox::after {
+					color: #005DFF;
+				}
+			}
+		}
+	}
+
+}

@@ -1,0 +1,98 @@
+[data-theme='products'] {
+  --color-primary: var(--brand-primary-500);
+  --color-primary-hover: var(--brand-primary-700);
+  --color-primary-hover-thin: var(--brand-primary-300);
+  --color-primary-disabled: var(--brand-primary-700);
+  --color-primary-white-focus-border: var(--brand-primary-800);
+
+  --color-secondary: var(--brand-primary-200);
+  --color-secondary-hover: var(--brand-primary-50);
+  --color-secondary-focus-border: var(--brand-primary-400);
+  --color-secondary-gray-focus-shadow: var(--brand-primary-200);
+
+  --color-tertiary-gray-hover: var(--gray-100);
+  --color-tertiary-color-hover: var(--brand-primary-50);
+
+  --color-text-disabled: var(--gray-400);
+  --color-primary-disabled-bg: var(--gray-100);
+  --color-primary-disabled-border: var(--gray-200);
+
+  --color-primary-white-disabled-border: var(--gray-400);
+
+  --color-rounded-tag-border: var(--brand-primary-200);
+  --color-primary-reversed: var(--brand-primary-700);
+
+  --color-event-cta-card-small-tag: var(--brand-primary-500);
+
+  // NAVIGATION LINK
+  --color-nav-link-border: var(--brand-primary-25);
+  --color-subnav-link-hover-bg: var(--brand-primary-25);
+
+  --color-home-toggler-bg: var(--brand-primary-400);
+  --color-home-toggler-text: var(--brand-primary-500);
+
+  --color-subhero-bg: var(--brand-primary-50);
+
+  --color-home-hero-bg: var(--brand-primary-500);
+  --color-home-hero-toggler-border: var(--brand-primary-300);
+
+  --color-category-icon-bg: var(--color-blue-100);
+
+  // LANGUAGE SWITCHER
+  --color-language-switcher-border: var(--brand-primary-300);
+  --color-language-switcher-bg: var(--brand-primary-50);
+
+  // BLOG
+  --color-bg-blog-placeholder: linear-gradient(
+    180deg,
+    #eef6ff 0%,
+    #deecff 100%
+  );
+  --color-event-cta-tag-with-content: var(--brand-primary-50);
+
+  //SEARCH
+  --presets-title-text: var(--brand-primary-200);
+  --color-search-item-bg: var(--brand-primary-25);
+  --color-search-tag: var(--brand-primary-500);
+
+  // INPUT
+  --input-border-hover-color: var(--brand-primary-400);
+  --presets-title-text: var(--brand-primary-200);
+
+  // SECTOR SELECT DIALOG
+  --color-sector-select-breadcrumb-bg-highlight: var(--brand-primary-25);
+
+  // FOOTER
+  --color-section-title: var(--brand-primary-200);
+  --color-footer-bottom-bd: var(--brand-primary-400);
+  --color-footer-nav-background: var(--brand-primary-450);
+  --color-footer-nav-border-hover: var(--brand-primary-400);
+  --color-footer-social-nav: var(--brand-primary-500);
+
+  // LABEL
+  --color-label-border: var(--brand-primary-200);
+  --color-label-bg: var(--brand-primary-50);
+
+  // HEADER MESSAGES
+  --color-header-messages-dropdown-message-hover: var(--brand-primary-25);
+  --color-header-messages-dropdown-message-text-border: var(--brand-primary-200);
+  --color-header-file-preview-bg: var(--brand-primary-50);
+
+  //HEADER ROLE SWITCHER
+  --color-header-switcher-label-border: var(--brand-primary-200);
+  --color-header-switcher-label-bg: var(--brand-primary-50);
+
+  // MOBILE NAVIGATION BAR
+  --navigation-button-selected-color: var(--brand-primary-500);
+
+  // UI CHECKBOX
+  --ui-checkbox-border-hover: var(--brand-primary-500);
+  --ui-checkbox-bg-active: var(--brand-primary-500);
+
+  // UI RANGE (MatSlider)
+  --ui-range-active: var(--brand-primary-700);
+  --ui-range-inactive: var(--gray-200);
+  --ui-range-ticks-active: var(--brand-primary-700);
+  --ui-range-ticks-inactive: var(--gray-300);
+  --ui-range-handle: var(--brand-primary-700);
+}
